@@ -69,9 +69,9 @@ def play_tone(mode):
         times_x = 3
         pitch = "350"
     if mode == "match":
-        duration = "0.6s"
+        duration = "0.3s"
         times_x = 1
-        pitch = "600"
+        pitch = "700"
     else:
         # This will serve as an error
         duration = "1s"
@@ -286,7 +286,7 @@ def main():
         print("No valid reference images found!")
         return
 
-    play_tone("match")
+    play_tone("startup")
     print("\nStarting ESP32-CAM recognition...")
     print("Press Q to quit.\n")
 
