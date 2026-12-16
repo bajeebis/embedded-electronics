@@ -43,6 +43,26 @@ matcher = cv2.BFMatcher(cv2.NORM_HAMMING)
 # ==================================================
 
 
+def play_tone_x():
+    process_list = [
+        "timeout",
+        "0.3s",
+        "speaker-test",
+        "-D",
+        "plughw:2",
+        "-c",
+        "2",
+        "-t",
+        "sine",
+        "-f",
+        "600",
+        "-s",
+        "1",
+    ]
+
+    subprocess.run(process_list)
+
+
 def play_tone(mode):
     duration = "0"
     times_x = 0
@@ -271,7 +291,7 @@ def on_detection(filename, confidence):
     # Your custom action goes here.
     # Example:
     # GPIO.output(LED_PIN, GPIO.HIGH)
-    play_tone("match")
+    play_tone_x()
 
 
 # ==================================================
@@ -286,7 +306,10 @@ def main():
         print("No valid reference images found!")
         return
 
-    play_tone("startup")
+    play_tone_x()
+    time.sleep(0.3)
+    play_tone_x()
+
     print("\nStarting ESP32-CAM recognition...")
     print("Press Q to quit.\n")
 
