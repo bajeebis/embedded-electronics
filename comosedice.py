@@ -65,18 +65,18 @@ def play_tone(mode):
     ]
 
     if mode == "startup":
-        duration = "0.2s"
+        duration = "0.3s"
         times_x = 3
-        pitch = "200"
+        pitch = "350"
     if mode == "match":
         duration = "0.6s"
         times_x = 1
-        pitch = "350"
+        pitch = "600"
     else:
         # This will serve as an error
         duration = "1s"
         times_x = 5
-        pitch = "1000"
+        pitch = "1200"
 
     for i in range(times_x):
         subprocess.run(process_list)
@@ -284,7 +284,7 @@ def main():
         print("No valid reference images found!")
         return
 
-    play_tone("startup")
+    play_tone("match")
     print("\nStarting ESP32-CAM recognition...")
     print("Press Q to quit.\n")
 
