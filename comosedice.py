@@ -43,6 +43,45 @@ matcher = cv2.BFMatcher(cv2.NORM_HAMMING)
 # ==================================================
 
 
+def play_tone(mode):
+    duration = "0"
+    times_x = 0
+    pitch = "0"
+
+    process_list = [
+        "timeout",
+        duration,
+        "speaker-test",
+        "-D",
+        "plughw:2",
+        "-c",
+        "2",
+        "-t",
+        "sine",
+        "-f",
+        pitch,
+        "-s",
+        "1",
+    ]
+
+    if mode == "startup":
+        duration = "0.2s"
+        times_x = 3
+        pitch = "200"
+    if mode == "match":
+        duration = "0.6s"
+        times_x = 1
+        pitch = "350"
+    else:
+        # This will serve as an error
+        duration = "1s"
+        times_x = 5
+        pitch = "1000"
+
+    for i in range(times_x):
+        subprocess.run(process_list)
+
+
 # MJPEG CAMERA STREAM #
 def camera_frames():
     session = requests.Session()
@@ -227,26 +266,10 @@ def compare_images(frame_keypoints, frame_descriptors, reference):
 def on_detection(filename, confidence):
     print(f"\nDETECTED: {filename} | Inliers: {confidence}\n")
 
-    subprocess.run(
-        [
-            "timeout",
-            "0.3s",
-            "speaker-test",
-            "-D",
-            "plughw:2",
-            "-c",
-            "2",
-            "-t",
-            "sine",
-            "-f",
-            "350",
-            "-s",
-            "1",
-        ]
-    )
     # Your custom action goes here.
     # Example:
     # GPIO.output(LED_PIN, GPIO.HIGH)
+    play_tone("match")
 
 
 # ==================================================
@@ -261,6 +284,7 @@ def main():
         print("No valid reference images found!")
         return
 
+    play_tone("startup")
     print("\nStarting ESP32-CAM recognition...")
     print("Press Q to quit.\n")
 
