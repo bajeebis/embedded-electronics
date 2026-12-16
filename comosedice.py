@@ -327,8 +327,8 @@ def main():
             # Display camera
             # cv2.imshow("ESP32-CAM Recognition", frame)
 
-            if cv2.waitKey(1) & 0xFF == ord("q"):
-                break
+            # if cv2.waitKey(1) & 0xFF == ord("q"):
+            #     break
 
     except KeyboardInterrupt:
         print("\nStopping...")
