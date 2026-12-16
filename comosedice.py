@@ -325,7 +325,7 @@ def main():
                     last_detection[best_match] = now
 
             # Display camera
-            cv2.imshow("ESP32-CAM Recognition", frame)
+            # cv2.imshow("ESP32-CAM Recognition", frame)
 
             if cv2.waitKey(1) & 0xFF == ord("q"):
                 break
@@ -334,7 +334,7 @@ def main():
         print("\nStopping...")
 
     finally:
-        cv2.destroyAllWindows()
+        # cv2.destroyAllWindows()
         print("Program stopped.")
 
 
