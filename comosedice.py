@@ -80,6 +80,8 @@ def play_tone(mode):
 
     for i in range(times_x):
         subprocess.run(process_list)
+        if mode != "match":
+            time.sleep(0.3)
 
 
 # MJPEG CAMERA STREAM #
